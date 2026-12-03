@@ -1,28 +1,100 @@
 [gd_scene format=3 uid="uid://d0q0o80wenby2"]
 
 [ext_resource type="Script" uid="uid://oesrtdq20we6" path="res://weather.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cto8ywrj0hrb" path="res://mouse.gd" id="1_5vw27"]
 [ext_resource type="Texture2D" uid="uid://d0g5tbfj2eswp" path="res://assets/placeholder-dirt.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://xjbe2ucw4xbt" path="res://garden.gd" id="2_4c57u"]
+[ext_resource type="Texture2D" uid="uid://d0dcdp0pxddff" path="res://assets/placeholder-graph.png" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://cj7wlcy3hadrb" path="res://plot.gd" id="2_kek77"]
+[ext_resource type="Texture2D" uid="uid://dn53yn6qt5g6j" path="res://assets/graph-frame.png" id="2_lquwl"]
+[ext_resource type="FontFile" uid="uid://wqgdsu8p4vyj" path="res://assets/Silkscreen (font)/Silkscreen-Regular.ttf" id="4_1bvp3"]
+[ext_resource type="FontFile" uid="uid://4ldbmb6vek10" path="res://assets/Silkscreen (font)/Silkscreen-Bold.ttf" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://dtj4r0py147jx" path="res://assets/universal-placeholder.png" id="8_kek77"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ws83t"]
 size = Vector2(32, 32)
 
+[sub_resource type="LabelSettings" id="LabelSettings_ws83t"]
+font = ExtResource("4_1bvp3")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_qjxlu"]
+font = ExtResource("6_7mycd")
+font_color = Color(0.4351923, 0.43519226, 0.43519226, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qjxlu"]
+size = Vector2(1, 1)
+
 [node name="Node2D" type="Node2D" unique_id=1301443842]
+texture_filter = 1
+script = ExtResource("1_5vw27")
 
-[node name="plot1" type="StaticBody2D" parent="." unique_id=668499122]
-position = Vector2(16, 632)
+[node name="Garden" type="Node2D" parent="." unique_id=143437267]
+script = ExtResource("2_4c57u")
 
-[node name="Sprite2D" type="Sprite2D" parent="plot1" unique_id=595682207]
+[node name="Plot1" type="StaticBody2D" parent="Garden" unique_id=668499122]
+position = Vector2(400, 209)
+script = ExtResource("2_kek77")
+
+[node name="Sprite2D" type="Sprite2D" parent="Garden/Plot1" unique_id=595682207]
 texture = ExtResource("1_ig7tw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="plot1" unique_id=115571967]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garden/Plot1" unique_id=115571967]
 shape = SubResource("RectangleShape2D_ws83t")
 
-[node name="weather_display" type="Sprite2D" parent="." unique_id=1965891822]
-position = Vector2(290, 131)
+[node name="Area2D" type="Area2D" parent="Garden/Plot1" unique_id=2019394517]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garden/Plot1/Area2D" unique_id=846673750]
+shape = SubResource("RectangleShape2D_ws83t")
+
+[node name="AtmPressureDisplay" type="Node2D" parent="." unique_id=625916094]
+position = Vector2(620, 387)
+
+[node name="GraphFrame" type="Sprite2D" parent="AtmPressureDisplay" unique_id=1550099192]
+position = Vector2(255, 120)
+texture = ExtResource("2_lquwl")
+
+[node name="display" type="Sprite2D" parent="AtmPressureDisplay" unique_id=1965891822]
+position = Vector2(255, 135)
+texture = ExtResource("2_h2yge")
 script = ExtResource("1_0xm2m")
 
-[node name="Timer" type="Timer" parent="weather_display" unique_id=1253436142]
+[node name="Timer" type="Timer" parent="AtmPressureDisplay/display" unique_id=1253436142]
 autostart = true
 
-[connection signal="ready" from="weather_display" to="weather_display" method="_on_ready"]
-[connection signal="timeout" from="weather_display/Timer" to="weather_display" method="update_display"]
+[node name="Label" type="Label" parent="AtmPressureDisplay" unique_id=199056556]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 488.0
+offset_bottom = 35.0
+text = "Atmospheric pressure readings"
+label_settings = SubResource("LabelSettings_ws83t")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="AtmPressureDisplay" unique_id=562341228]
+offset_left = 259.0
+offset_top = 216.0
+offset_right = 505.0
+offset_bottom = 237.0
+text = "Weather-Tron 3000™"
+label_settings = SubResource("LabelSettings_qjxlu")
+metadata/_edit_use_anchors_ = true
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=1964151107]
+position = Vector2(-40, 0)
+texture = ExtResource("8_kek77")
+
+[node name="Area2D" type="Area2D" parent="Cursor" unique_id=1953976582]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor/Area2D" unique_id=747070108]
+position = Vector2(-15.5, -15.5)
+shape = SubResource("RectangleShape2D_qjxlu")
+
+[connection signal="area_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
+[connection signal="area_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]
+[connection signal="ready" from="AtmPressureDisplay/display" to="AtmPressureDisplay/display" method="_on_ready"]
+[connection signal="timeout" from="AtmPressureDisplay/display/Timer" to="AtmPressureDisplay/display" method="update_display"]

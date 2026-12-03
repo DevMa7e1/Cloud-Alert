@@ -14,6 +14,10 @@ config/name="Cloud Alert"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+global="*uid://bonyfn3aoofsp"
+
 [display]
 
 window/stretch/mode="canvas_items"
