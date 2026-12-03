@@ -57,7 +57,6 @@ texture = ExtResource("2_lquwl")
 [node name="display" type="Sprite2D" parent="AtmPressureDisplay" unique_id=1965891822]
 position = Vector2(255, 135)
 texture = ExtResource("2_h2yge")
-script = ExtResource("1_0xm2m")
 
 [node name="Timer" type="Timer" parent="AtmPressureDisplay/display" unique_id=1253436142]
 autostart = true
@@ -92,9 +91,16 @@ texture = ExtResource("8_kek77")
 position = Vector2(-15.5, -15.5)
 shape = SubResource("RectangleShape2D_qjxlu")
 
+[node name="WeatherEngine" type="Node2D" parent="." unique_id=841321460]
+script = ExtResource("1_0xm2m")
+
+[node name="Timer" type="Timer" parent="WeatherEngine" unique_id=791375535]
+wait_time = 0.1
+autostart = true
+
 [connection signal="area_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
 [connection signal="area_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]
-[connection signal="ready" from="AtmPressureDisplay/display" to="AtmPressureDisplay/display" method="_on_ready"]
-[connection signal="timeout" from="AtmPressureDisplay/display/Timer" to="AtmPressureDisplay/display" method="update_display"]
+[connection signal="timeout" from="AtmPressureDisplay/display/Timer" to="WeatherEngine" method="update_display"]
+[connection signal="timeout" from="WeatherEngine/Timer" to="WeatherEngine" method="_on_timer_timeout"]
