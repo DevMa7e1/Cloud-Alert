@@ -56,6 +56,14 @@ var bias_up: int = 5
 var bias_down: int = 5
 
 func update_display() -> void:
+	bias_up = min(20, max(1, bias_up))
+	bias_down = min(20, max(1, bias_down))
+	if value > 180:
+		bias_up -= 1
+		bias_down += 1
+	elif value < 14:
+		bias_up += 1
+		bias_down -= 1
 	image = image.get_region(Rect2(1, 0, 500, 200))
 	image.crop(500, 200)
 	var last = value;
@@ -104,7 +112,7 @@ func weather_state():
 	var growth: float = average_difference()
 	if growth > 0.01 and temperature < 35:
 		if not raining:
-			temperature += (growth / 23.0)
+			temperature += (growth / 23.0 / temperature)
 		else:
 			temperature += (growth / 46.0)
 	if growth < -0.01 and temperature > 1:
@@ -112,15 +120,25 @@ func weather_state():
 	if not raining:
 		humidity += temperature / 10.0
 	else:
-		humidity -= randf_range(humidity/200.0+0.5, humidity/100.0+1.0)
+		humidity -= randf_range(humidity/400.0+0.25, humidity/200.0+0.5)
 	
-	if temperature < 12 and humidity > 250 and not raining:
+	if temperature < 12 and humidity > 750 and not raining:
 		raining = true
 	if raining and humidity < 0:
 		raining = false
 		humidity = 0
 	
+	if humidity > 3000:
+		bias_down = int(bias_up*1.4)
+	elif humidity > 1200:
+		bias_down = int(bias_up*1.2)
+	
 	if temperature > 30:
-		bias_down = 7
+		bias_down = int(bias_up*1.4)
 	elif temperature > 24:
-		bias_down = 6
+		bias_down = int(bias_up*1.2)
+	
+	if temperature < 3:
+		bias_up = int(bias_down*1.4)
+	elif temperature < 5:
+		bias_up = int(bias_down*1.2)

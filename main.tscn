@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://wqgdsu8p4vyj" path="res://assets/Silkscreen (font)/Silkscreen-Regular.ttf" id="4_1bvp3"]
 [ext_resource type="FontFile" uid="uid://4ldbmb6vek10" path="res://assets/Silkscreen (font)/Silkscreen-Bold.ttf" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://dtj4r0py147jx" path="res://assets/universal-placeholder.png" id="8_kek77"]
+[ext_resource type="Texture2D" uid="uid://o0l73daxiuce" path="res://assets/frame.png" id="11_efxa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ws83t"]
 size = Vector2(32, 32)
@@ -29,6 +30,12 @@ font_color = Color(1, 0.14509805, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjxlu"]
 size = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gmkfl"]
+line_spacing = 0.0
+font = ExtResource("4_1bvp3")
+font_size = 8
+font_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=1301443842]
 texture_filter = 1
@@ -111,6 +118,22 @@ script = ExtResource("1_0xm2m")
 [node name="Timer" type="Timer" parent="WeatherEngine" unique_id=791375535]
 wait_time = 0.1
 autostart = true
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=1667339959]
+position = Vector2(-88, 65)
+scale = Vector2(2, 2)
+texture = ExtResource("11_efxa6")
+
+[node name="Label" type="Label" parent="Frame" unique_id=1082478641]
+offset_left = -27.0
+offset_top = -16.5
+offset_right = 26.0
+offset_bottom = 16.5
+text = "LVL 0
+Eng: 200
+Water: 200"
+label_settings = SubResource("LabelSettings_gmkfl")
+metadata/_edit_use_anchors_ = true
 
 [connection signal="area_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
 [connection signal="area_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]

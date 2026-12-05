@@ -1,5 +1,7 @@
 extends Node2D
 
+var show_stats = false
+
 func _ready() -> void:
 	for x in range(4):
 		var start = 0
@@ -10,3 +12,16 @@ func _ready() -> void:
 			new_plot.position = $Plot1.position + Vector2(x*32, y*32)
 			new_plot.name = 'Plot'+str(y+x*4+1)
 			self.add_child(new_plot)
+
+const levels = [[30, 15], [60, 20], [80, 20], [60, 30]]
+
+func _process(delta: float) -> void:
+	for own in global.carrots.keys():
+		var carrot = global.carrots[own]
+		if carrot.growth < 4:
+			if levels[carrot.growth][0] <= carrot.energy and levels[carrot.growth][1] <= carrot.wetness:
+				carrot.growth += 1
+				carrot.energy = 0
+				carrot.wetness = 0
+	$"../Frame".visible = show_stats
+	show_stats = false

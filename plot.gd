@@ -16,8 +16,20 @@ func _process(delta: float) -> void:
 		global.carrots[self] = global.Carrot.new(self)
 		$Sprite2D.texture = global.tx_dirt_with_carrot
 	
+	if $"../../Cursor/Area2D" in inside:
+		if self in global.carrots.keys():
+			$"..".show_stats = true
+			var carrot = global.carrots[self]
+			if carrot.growth < 4:
+				$"../../Frame/Label".text = 'LVL ' + str(carrot.growth)\
+				+ '\nENG: '+str(int(carrot.energy)) \
+				+ '\nWATER: ' + str(int(carrot.wetness))
+			else:
+				$"../../Frame/Label".text = 'MATURE'
+			$"../../Frame".position = $"../../Cursor".position + Vector2(64, 32)
+	
 	if self in global.carrots.keys():
 		if $"../../WeatherEngine".raining:
 			global.carrots[self].wetness += delta
-		else:
+		elif $"../../WeatherEngine".temperature >= 12:
 			global.carrots[self].energy += delta
