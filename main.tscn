@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://dtj4r0py147jx" path="res://assets/universal-placeholder.png" id="8_kek77"]
 [ext_resource type="Texture2D" uid="uid://o0l73daxiuce" path="res://assets/frame.png" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://cuucpiung0hb1" path="res://assets/placeholder-rolled-up-tarp.png" id="15_vivmo"]
+[ext_resource type="Texture2D" uid="uid://u2n5gc6rfaiu" path="res://assets/droplet0.png" id="17_cegan"]
+[ext_resource type="Texture2D" uid="uid://cc2gayb4ocndh" path="res://assets/droplet1.png" id="18_82xsv"]
+[ext_resource type="Script" uid="uid://do0ykd1ahb6ke" path="res://droplet.gd" id="19_getpj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ws83t"]
 size = Vector2(32, 32)
@@ -39,6 +42,28 @@ font_color = Color(1, 0.14509805, 0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjxlu"]
 size = Vector2(1, 1)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ws83t"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_cegan")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_82xsv")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"rain",
+"speed": 13.0
+}]
+
 [sub_resource type="LabelSettings" id="LabelSettings_gmkfl"]
 line_spacing = 0.0
 font = ExtResource("4_1bvp3")
@@ -50,6 +75,7 @@ texture_filter = 1
 script = ExtResource("1_5vw27")
 
 [node name="Garden" type="Node2D" parent="." unique_id=143437267]
+z_index = -2
 position = Vector2(-640, -256)
 scale = Vector2(2, 2)
 script = ExtResource("2_4c57u")
@@ -160,6 +186,15 @@ script = ExtResource("1_0xm2m")
 wait_time = 0.1
 autostart = true
 
+[node name="droplet" type="AnimatedSprite2D" parent="WeatherEngine" unique_id=1234139157]
+visible = false
+z_index = -1
+position = Vector2(-40, -32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ws83t")
+animation = &"rain"
+script = ExtResource("19_getpj")
+
 [node name="Frame" type="Sprite2D" parent="." unique_id=1667339959]
 z_index = 2
 position = Vector2(-88, 65)
@@ -171,7 +206,7 @@ offset_left = -28.0
 offset_top = -16.5
 offset_right = 28.0
 offset_bottom = 16.5
-text = "LVL 0
+text = "100 HP
 ENRGY: 200
 Water: 200"
 label_settings = SubResource("LabelSettings_gmkfl")

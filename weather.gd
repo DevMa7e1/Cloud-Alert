@@ -95,6 +95,7 @@ var instability: int
 var temperature: float = 10
 var humidity: float = 0
 var raining: bool = false
+var storm: bool = false
 
 func average_difference():
 	var last = -1
@@ -122,10 +123,13 @@ func weather_state():
 	else:
 		humidity -= randf_range(humidity/400.0+0.25, humidity/200.0+0.5)
 	
-	if temperature < 12 and humidity > 750 and not raining:
+	if temperature < 14 and humidity > 750 and not raining:
 		raining = true
+		if humidity > 2800:
+			storm = true
 	if raining and humidity < 0:
 		raining = false
+		storm = false
 		humidity = 0
 	
 	if temperature > 12 and not $"../SunnyScreen".sunny:
@@ -143,10 +147,31 @@ func weather_state():
 	elif temperature > 24:
 		bias_down = int(bias_up*1.2)
 	
-	if temperature < 5:
+	if temperature < 7:
 		bias_up = int(bias_down*1.4)
-	elif temperature < 10:
+	elif temperature < 13:
 		bias_up = int(bias_down*1.2)
 	
-	if value > 160 and temperature < 13:
-		temperature += value / 20000.0
+	if value > 160 and temperature < 17:
+		temperature += value / 40000.0
+
+var droplets: int = 0
+var max_droplets: float = 0
+
+func _process(delta: float) -> void:
+	if raining:
+		if not storm and max_droplets < 60:
+			max_droplets += delta * 10
+		elif max_droplets < 300:
+			max_droplets += delta * 20
+	for i in range(int(max_droplets-droplets) / 15):
+		if droplets < max_droplets:
+			var new_droplet: AnimatedSprite2D = $droplet.duplicate()
+			new_droplet.show()
+			new_droplet.position = Vector2(randi_range(0, 1152), randi_range(0, 648))
+			self.add_child(new_droplet)
+			droplets += 1
+	if not raining and max_droplets > 0:
+		if max_droplets > 60:
+			max_droplets -= delta * 110
+		max_droplets -= delta * 20
