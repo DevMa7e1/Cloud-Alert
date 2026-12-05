@@ -18,7 +18,8 @@ func set_display(img: Image):
 		full.set_pixel(141, x, Color.NAVY_BLUE)
 		full.set_pixel(140, x, Color.NAVY_BLUE)
 		full.set_pixel(139, x, Color.NAVY_BLUE)
-	$"../AtmPressureDisplay/display".texture = ImageTexture.create_from_image(full)
+	$"../WeatherDisplay/display".texture = ImageTexture.create_from_image(full)
+	$"../WeatherDisplay/Label3".text = str(roundf(temperature*10)/10.0) + ' °C'
 
 func _ready() -> void:
 	image = Image.create_empty(500, 200, false, Image.FORMAT_RGB8)
@@ -51,27 +52,25 @@ func _ready() -> void:
 			image.set_pixel(x, 199-y, Color.BLACK)
 	set_display(image)
 
+var bias_up: int = 5
+var bias_down: int = 5
+
 func update_display() -> void:
 	image = image.get_region(Rect2(1, 0, 500, 200))
 	image.crop(500, 200)
 	var last = value;
-	if randi_range(0, 100) < int(rainy_number):
-		value -= randi_range(1, instability)
+	value += randi_range(-bias_down, bias_up)
+	if value > 180:
+		bias_up -= 1
+		bias_down += 1
+	elif value < 14:
+		bias_up += 1
+		bias_down -= 1
 	else:
-		value += randi_range(1, instability)
+		bias_up = min(5, min(bias_down, bias_up)+1)
+		bias_down = bias_up
+	value = max(0, min(199, value))
 	write_down(value)
-	rainy_number += randi_range(-10, 10)
-	if value > 194:
-		rainy_number += randi_range(1, 10)
-		value -= randi_range(1, instability)
-		if rainy_number > 80:
-			rainy_number = 75
-	elif value < 0:
-		rainy_number -= randi_range(1, 10)
-		value += randi_range(1, instability)
-		if rainy_number < 20:
-			rainy_number = 25
-	value = max(0, min(194, value))
 	for y in range(0, 200):
 		if last > value:
 			if y < value or y > last:
@@ -86,7 +85,7 @@ func _on_timer_timeout() -> void:
 
 var instability: int
 var temperature: float = 10
-var humidity: int = 0
+var humidity: float = 0
 var raining: bool = false
 
 func average_difference():
@@ -104,21 +103,24 @@ func average_difference():
 func weather_state():
 	var growth: float = average_difference()
 	if growth > 0.01 and temperature < 35:
-		temperature += (growth / 23.0)
-	if growth < -0.01 and temperature > -2:
+		if not raining:
+			temperature += (growth / 23.0)
+		else:
+			temperature += (growth / 46.0)
+	if growth < -0.01 and temperature > 1:
 		temperature -= (-growth / 23.0)
-	humidity += 1
+	if not raining:
+		humidity += temperature / 10.0
+	else:
+		humidity -= randf_range(humidity/200.0+0.5, humidity/100.0+1.0)
 	
 	if temperature < 12 and humidity > 250 and not raining:
 		raining = true
-		humidity = 0
-	if raining and humidity > 100:
+	if raining and humidity < 0:
 		raining = false
 		humidity = 0
 	
 	if temperature > 30:
-		instability = 10
+		bias_down = 7
 	elif temperature > 24:
-		instability = 5
-	else:
-		instability = 3
+		bias_down = 6

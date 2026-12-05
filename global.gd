@@ -1,10 +1,11 @@
 extends Node
 
 var carrot_seeds = 4
+var carrots: Dictionary[StaticBody2D, Carrot] = {}
 
 class Carrot:
-	var wetness: int = 0
-	var energy: int = 0
+	var wetness: float = 0
+	var energy: float = 0
 	var growth: int = 0
 	var parent: StaticBody2D
 	
