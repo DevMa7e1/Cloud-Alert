@@ -8,12 +8,20 @@
 [ext_resource type="Script" uid="uid://cj7wlcy3hadrb" path="res://plot.gd" id="2_kek77"]
 [ext_resource type="Texture2D" uid="uid://dn53yn6qt5g6j" path="res://assets/graph-frame.png" id="2_lquwl"]
 [ext_resource type="FontFile" uid="uid://wqgdsu8p4vyj" path="res://assets/Silkscreen (font)/Silkscreen-Regular.ttf" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://ceuri2lkjtp1b" path="res://assets/sunny_screen.png" id="5_dg77c"]
+[ext_resource type="Texture2D" uid="uid://53ygsvg15oyr" path="res://assets/placeholder-tarp.png" id="5_w48qg"]
+[ext_resource type="Script" uid="uid://c1nrh1adtnijd" path="res://tarp.gd" id="6_2cqfq"]
 [ext_resource type="FontFile" uid="uid://4ldbmb6vek10" path="res://assets/Silkscreen (font)/Silkscreen-Bold.ttf" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://c23xcua5fvqnk" path="res://sunny.gd" id="6_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://dtj4r0py147jx" path="res://assets/universal-placeholder.png" id="8_kek77"]
 [ext_resource type="Texture2D" uid="uid://o0l73daxiuce" path="res://assets/frame.png" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://cuucpiung0hb1" path="res://assets/placeholder-rolled-up-tarp.png" id="15_vivmo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ws83t"]
 size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2fdl"]
+size = Vector2(64, 256)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ws83t"]
 font = ExtResource("4_1bvp3")
@@ -42,6 +50,8 @@ texture_filter = 1
 script = ExtResource("1_5vw27")
 
 [node name="Garden" type="Node2D" parent="." unique_id=143437267]
+position = Vector2(-640, -256)
+scale = Vector2(2, 2)
 script = ExtResource("2_4c57u")
 
 [node name="Plot1" type="StaticBody2D" parent="Garden" unique_id=668499122]
@@ -58,6 +68,28 @@ shape = SubResource("RectangleShape2D_ws83t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Garden/Plot1/Area2D" unique_id=846673750]
 shape = SubResource("RectangleShape2D_ws83t")
+
+[node name="Tarp" type="Sprite2D" parent="Garden" unique_id=594500749]
+visible = false
+z_index = 1
+position = Vector2(448, 257)
+texture = ExtResource("5_w48qg")
+
+[node name="RolledUpTarp" type="StaticBody2D" parent="." unique_id=1102391772]
+position = Vector2(64, 258)
+script = ExtResource("6_2cqfq")
+
+[node name="RolledUpTarpSprite" type="Sprite2D" parent="RolledUpTarp" unique_id=1251679922]
+scale = Vector2(2, 2)
+texture = ExtResource("15_vivmo")
+
+[node name="Area2D" type="Area2D" parent="RolledUpTarp" unique_id=1687839971]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RolledUpTarp/Area2D" unique_id=283220493]
+shape = SubResource("RectangleShape2D_c2fdl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RolledUpTarp" unique_id=355694299]
+shape = SubResource("RectangleShape2D_c2fdl")
 
 [node name="WeatherDisplay" type="Node2D" parent="." unique_id=625916094]
 position = Vector2(620, 387)
@@ -102,7 +134,16 @@ text = "20 °C"
 label_settings = SubResource("LabelSettings_c2fdl")
 horizontal_alignment = 2
 
+[node name="SunnyScreen" type="Sprite2D" parent="." unique_id=656602176]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+position = Vector2(576, 324)
+scale = Vector2(36, 20.25)
+texture = ExtResource("5_dg77c")
+script = ExtResource("6_ycdy4")
+
 [node name="Cursor" type="Sprite2D" parent="." unique_id=1964151107]
+z_index = 2
 position = Vector2(-40, 0)
 texture = ExtResource("8_kek77")
 
@@ -120,17 +161,18 @@ wait_time = 0.1
 autostart = true
 
 [node name="Frame" type="Sprite2D" parent="." unique_id=1667339959]
+z_index = 2
 position = Vector2(-88, 65)
 scale = Vector2(2, 2)
 texture = ExtResource("11_efxa6")
 
 [node name="Label" type="Label" parent="Frame" unique_id=1082478641]
-offset_left = -27.0
+offset_left = -28.0
 offset_top = -16.5
-offset_right = 26.0
+offset_right = 28.0
 offset_bottom = 16.5
 text = "LVL 0
-Eng: 200
+ENRGY: 200
 Water: 200"
 label_settings = SubResource("LabelSettings_gmkfl")
 metadata/_edit_use_anchors_ = true
@@ -139,5 +181,7 @@ metadata/_edit_use_anchors_ = true
 [connection signal="area_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]
+[connection signal="area_entered" from="RolledUpTarp/Area2D" to="RolledUpTarp" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="RolledUpTarp/Area2D" to="RolledUpTarp" method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="WeatherDisplay/display/Timer" to="WeatherEngine" method="update_display"]
 [connection signal="timeout" from="WeatherEngine/Timer" to="WeatherEngine" method="_on_timer_timeout"]

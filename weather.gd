@@ -112,7 +112,7 @@ func weather_state():
 	var growth: float = average_difference()
 	if growth > 0.01 and temperature < 35:
 		if not raining:
-			temperature += (growth / 23.0 / temperature)
+			temperature += (growth / 23.0 / temperature * 4)
 		else:
 			temperature += (growth / 46.0)
 	if growth < -0.01 and temperature > 1:
@@ -128,6 +128,11 @@ func weather_state():
 		raining = false
 		humidity = 0
 	
+	if temperature > 12 and not $"../SunnyScreen".sunny:
+		$"../SunnyScreen".go_sunny()
+	if temperature < 12 and $"../SunnyScreen".sunny:
+		$"../SunnyScreen".go_cloudy()
+	
 	if humidity > 3000:
 		bias_down = int(bias_up*1.4)
 	elif humidity > 1200:
@@ -138,7 +143,10 @@ func weather_state():
 	elif temperature > 24:
 		bias_down = int(bias_up*1.2)
 	
-	if temperature < 3:
+	if temperature < 5:
 		bias_up = int(bias_down*1.4)
-	elif temperature < 5:
+	elif temperature < 10:
 		bias_up = int(bias_down*1.2)
+	
+	if value > 160 and temperature < 13:
+		temperature += value / 20000.0

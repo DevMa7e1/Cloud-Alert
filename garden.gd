@@ -20,8 +20,8 @@ func _process(delta: float) -> void:
 		var carrot = global.carrots[own]
 		if carrot.growth < 4:
 			if levels[carrot.growth][0] <= carrot.energy and levels[carrot.growth][1] <= carrot.wetness:
+				carrot.energy -= levels[carrot.growth][0]
+				carrot.wetness -= levels[carrot.growth][1]
 				carrot.growth += 1
-				carrot.energy = 0
-				carrot.wetness = 0
 	$"../Frame".visible = show_stats
 	show_stats = false
