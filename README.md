@@ -4,6 +4,9 @@ A game in which you have to take care of carrots and protect them from the unpre
 
 **[==> Game page](https://devma7e1.itch.io/cloud-alert)**
 
+## How to run the game
+To run the game, visit [the game page link](https://devma7e1.itch.io/cloud-alert) in a modern web browser. The game runs entirely in the web browser. You can start playing by pressing the big, red play button labeled **Run game**.
+
 ## How to play the game
 When you first start the game, you're going to receive 4 free carrot seeds. To start playing, all you have to do is plant each seed by clicking on an empty plot of dirt.
 
@@ -28,6 +31,12 @@ In the bottom-right corner, you can find the `Weather-Tron 3000™` weather data
     Since knowing the absolute value of atmospheric pressure is not very helpful, the `Weather-Tron 3000™` instead displays its progression in time. The blue dotted line marks the last relevant data point that has been recorded. 
     
     Atmospheric pressure directly controls the temperature, which means that you can somewhat predict if it is going to rise or plummet by looking at the graph. Rising pressure leads to rising temperatures and plummeting pressure leads to lower temperatures.
+
+## Why I made this game
+I wanted to try making a game with a weather system that was based on constantly changing weather values. My idea was for the weather system of the game to produce weather events that could be predicted by analyzing the weather data produced by the engine but still be unpredictable enough that it doesn't get boring too quickly.
+
+## How I made this game
+This game is made using the Godot game engine. The art assets are made using Piskel.
 
 ## How does the weather work
 The weather system of the game is heavily based on random number generation and is quite complex.
