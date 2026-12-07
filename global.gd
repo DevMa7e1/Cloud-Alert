@@ -7,7 +7,7 @@ class Carrot:
 	var wetness: float = 0
 	var energy: float = 0
 	var growth: int = 0
-	var health: float = 100
+	var health: float = 20
 	var multiplier: float = 1
 	var parent: StaticBody2D
 	

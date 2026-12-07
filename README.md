@@ -1,5 +1,8 @@
 # Cloud Alert
+<img height="250" alt="image" src="https://github.com/user-attachments/assets/e41db075-d386-41f5-b0a4-3f92e16a10c2" /><br>
 A game in which you have to take care of carrots and protect them from the unpredictable weather.
+
+**[==> Game page](https://devma7e1.itch.io/cloud-alert)**
 
 ## How to play the game
 When you first start the game, you're going to receive 4 free carrot seeds. To start playing, all you have to do is plant each seed by clicking on an empty plot of dirt.
