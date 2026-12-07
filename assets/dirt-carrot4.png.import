@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtj4r0py147jx"
-path="res://.godot/imported/universal-placeholder.png-66d54fe38b1bde965292b263aa44a5db.ctex"
+uid="uid://j5gib6sjtpm5"
+path="res://.godot/imported/dirt-carrot4.png-66cf201b9b79ed62418e588cd626accb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/universal-placeholder.png"
-dest_files=["res://.godot/imported/universal-placeholder.png-66d54fe38b1bde965292b263aa44a5db.ctex"]
+source_file="res://assets/dirt-carrot4.png"
+dest_files=["res://.godot/imported/dirt-carrot4.png-66cf201b9b79ed62418e588cd626accb.ctex"]
 
 [params]
 

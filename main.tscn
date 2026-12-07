@@ -2,23 +2,27 @@
 
 [ext_resource type="Script" uid="uid://oesrtdq20we6" path="res://weather.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://cto8ywrj0hrb" path="res://mouse.gd" id="1_5vw27"]
-[ext_resource type="Texture2D" uid="uid://d0g5tbfj2eswp" path="res://assets/placeholder-dirt.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://xjbe2ucw4xbt" path="res://garden.gd" id="2_4c57u"]
+[ext_resource type="Texture2D" uid="uid://csh1wncdpgmfv" path="res://assets/grass-tile.png" id="2_d13ii"]
 [ext_resource type="Texture2D" uid="uid://d0dcdp0pxddff" path="res://assets/placeholder-graph.png" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://cj7wlcy3hadrb" path="res://plot.gd" id="2_kek77"]
 [ext_resource type="Texture2D" uid="uid://dn53yn6qt5g6j" path="res://assets/graph-frame.png" id="2_lquwl"]
 [ext_resource type="FontFile" uid="uid://wqgdsu8p4vyj" path="res://assets/Silkscreen (font)/Silkscreen-Regular.ttf" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bb1clflm25564" path="res://assets/dirt.png" id="5_d13ii"]
 [ext_resource type="Texture2D" uid="uid://ceuri2lkjtp1b" path="res://assets/sunny_screen.png" id="5_dg77c"]
-[ext_resource type="Texture2D" uid="uid://53ygsvg15oyr" path="res://assets/placeholder-tarp.png" id="5_w48qg"]
 [ext_resource type="Script" uid="uid://c1nrh1adtnijd" path="res://tarp.gd" id="6_2cqfq"]
 [ext_resource type="FontFile" uid="uid://4ldbmb6vek10" path="res://assets/Silkscreen (font)/Silkscreen-Bold.ttf" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://beovuc0tskke6" path="res://carrot.tscn" id="6_d13ii"]
 [ext_resource type="Script" uid="uid://c23xcua5fvqnk" path="res://sunny.gd" id="6_ycdy4"]
-[ext_resource type="Texture2D" uid="uid://dtj4r0py147jx" path="res://assets/universal-placeholder.png" id="8_kek77"]
+[ext_resource type="Texture2D" uid="uid://dsr1jvjsaro0v" path="res://assets/tarp.png" id="7_d13ii"]
 [ext_resource type="Texture2D" uid="uid://o0l73daxiuce" path="res://assets/frame.png" id="11_efxa6"]
-[ext_resource type="Texture2D" uid="uid://cuucpiung0hb1" path="res://assets/placeholder-rolled-up-tarp.png" id="15_vivmo"]
+[ext_resource type="Texture2D" uid="uid://cuucpiung0hb1" path="res://assets/rolled-up-tarp.png" id="15_vivmo"]
+[ext_resource type="Texture2D" uid="uid://bvgw8bwvj41e6" path="res://assets/player-cursor.png" id="16_d13ii"]
 [ext_resource type="Texture2D" uid="uid://u2n5gc6rfaiu" path="res://assets/droplet0.png" id="17_cegan"]
 [ext_resource type="Texture2D" uid="uid://cc2gayb4ocndh" path="res://assets/droplet1.png" id="18_82xsv"]
 [ext_resource type="Script" uid="uid://do0ykd1ahb6ke" path="res://droplet.gd" id="19_getpj"]
+[ext_resource type="Script" uid="uid://bpbdo60fvf40d" path="res://carrot_converter.gd" id="21_getpj"]
+[ext_resource type="Texture2D" uid="uid://d1xwb2nincggc" path="res://assets/converter.png" id="22_ryguw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ws83t"]
 size = Vector2(32, 32)
@@ -70,9 +74,25 @@ font = ExtResource("4_1bvp3")
 font_size = 8
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_3d057"]
+font = ExtResource("4_1bvp3")
+font_size = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmkfl"]
+size = Vector2(128, 128)
+
 [node name="Node2D" type="Node2D" unique_id=1301443842]
 texture_filter = 1
 script = ExtResource("1_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1455263156]
+z_index = -2
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(576, 324)
+texture = ExtResource("2_d13ii")
+region_enabled = true
+region_rect = Rect2(0, 0, 1152, 648)
 
 [node name="Garden" type="Node2D" parent="." unique_id=143437267]
 z_index = -2
@@ -85,7 +105,7 @@ position = Vector2(400, 209)
 script = ExtResource("2_kek77")
 
 [node name="Sprite2D" type="Sprite2D" parent="Garden/Plot1" unique_id=595682207]
-texture = ExtResource("1_ig7tw")
+texture = ExtResource("5_d13ii")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Garden/Plot1" unique_id=115571967]
 shape = SubResource("RectangleShape2D_ws83t")
@@ -95,13 +115,16 @@ shape = SubResource("RectangleShape2D_ws83t")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Garden/Plot1/Area2D" unique_id=846673750]
 shape = SubResource("RectangleShape2D_ws83t")
 
+[node name="Carrot" parent="Garden/Plot1" unique_id=1110470256 instance=ExtResource("6_d13ii")]
+
 [node name="Tarp" type="Sprite2D" parent="Garden" unique_id=594500749]
 visible = false
 z_index = 1
 position = Vector2(448, 257)
-texture = ExtResource("5_w48qg")
+texture = ExtResource("7_d13ii")
 
 [node name="RolledUpTarp" type="StaticBody2D" parent="." unique_id=1102391772]
+z_index = -1
 position = Vector2(64, 258)
 script = ExtResource("6_2cqfq")
 
@@ -161,9 +184,9 @@ label_settings = SubResource("LabelSettings_c2fdl")
 horizontal_alignment = 2
 
 [node name="SunnyScreen" type="Sprite2D" parent="." unique_id=656602176]
-modulate = Color(1, 1, 1, 0)
+modulate = Color(1.353256, 1.353256, 1.353256, 0)
 z_index = 2
-position = Vector2(576, 324)
+position = Vector2(577, 325)
 scale = Vector2(36, 20.25)
 texture = ExtResource("5_dg77c")
 script = ExtResource("6_ycdy4")
@@ -171,7 +194,7 @@ script = ExtResource("6_ycdy4")
 [node name="Cursor" type="Sprite2D" parent="." unique_id=1964151107]
 z_index = 2
 position = Vector2(-40, 0)
-texture = ExtResource("8_kek77")
+texture = ExtResource("16_d13ii")
 
 [node name="Area2D" type="Area2D" parent="Cursor" unique_id=1953976582]
 
@@ -212,6 +235,30 @@ Water: 200"
 label_settings = SubResource("LabelSettings_gmkfl")
 metadata/_edit_use_anchors_ = true
 
+[node name="Carro+Converter" type="Node2D" parent="." unique_id=527439570]
+z_index = -1
+position = Vector2(-20, 56)
+script = ExtResource("21_getpj")
+
+[node name="Label" type="Label" parent="Carro+Converter" unique_id=245304870]
+offset_left = 647.0
+offset_top = 6.0
+offset_right = 1127.0
+offset_bottom = 47.0
+text = "CARROT -> CARROT SEEDS"
+label_settings = SubResource("LabelSettings_3d057")
+
+[node name="DropArea" type="Sprite2D" parent="Carro+Converter" unique_id=1238147911]
+position = Vector2(888, 122)
+scale = Vector2(4, 4)
+texture = ExtResource("22_ryguw")
+
+[node name="Area2D" type="Area2D" parent="Carro+Converter" unique_id=45970475]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Carro+Converter/Area2D" unique_id=1814385001]
+position = Vector2(888, 122)
+shape = SubResource("RectangleShape2D_gmkfl")
+
 [connection signal="area_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
 [connection signal="area_exited" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="Garden/Plot1/Area2D" to="Garden/Plot1" method="_on_area_2d_body_entered"]
@@ -220,3 +267,5 @@ metadata/_edit_use_anchors_ = true
 [connection signal="area_exited" from="RolledUpTarp/Area2D" to="RolledUpTarp" method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="WeatherDisplay/display/Timer" to="WeatherEngine" method="update_display"]
 [connection signal="timeout" from="WeatherEngine/Timer" to="WeatherEngine" method="_on_timer_timeout"]
+[connection signal="area_entered" from="Carro+Converter/Area2D" to="Carro+Converter" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Carro+Converter/Area2D" to="Carro+Converter" method="_on_area_2d_area_exited"]

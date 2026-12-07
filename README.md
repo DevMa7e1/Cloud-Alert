@@ -14,6 +14,8 @@ Rain cannot start above 14°C, but temperatures can rise above that during rain.
 
 At some point, you are going to have to protect your carrots from the weather. To the left of the garden, you can find a big, blue roll of material. That is the tarp. Dragging it on top of the garden places it above the carrots and stops the weather from affecting them. This means that any carrots that are getting damaged will now be protected, but any carrots that were benefiting from the weather will stop receiving sunlight and/or water.
 
+When your carrots reach maturity, you can exchange them for carrot seeds by dragging them on top of the chute labeled   **CARROT -> CARROT SEEDS** that can be found in the top-right.
+
 ## How to read the `Weather-Tron 3000™`
 In the bottom-right corner, you can find the `Weather-Tron 3000™` weather data display. Reading the data displayed by it is, in fact, very simple.
 

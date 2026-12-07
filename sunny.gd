@@ -8,12 +8,12 @@ func _process(delta: float) -> void:
 	if direction != 0:
 		timer += delta
 	if direction == 1:
-		self.modulate.a = min(0.1, timer / 30.0)
+		self.modulate.a = min(0.15, timer / 20.0)
 		if timer >= 3:
 			direction = 0
 			timer = 0
 	if direction == -1:
-		self.modulate.a = max(0, 0.1 - timer / 30.0)
+		self.modulate.a = max(0, 0.15 - timer / 20.0)
 		if timer >= 3:
 			direction = 0
 			timer = 0

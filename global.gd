@@ -15,5 +15,8 @@ class Carrot:
 		self.parent = _parent
 		self.multiplier = randf_range(0.8, 1.4)
 
-var tx_dirt = preload("res://assets/placeholder-dirt.png")
-var tx_dirt_with_carrot = preload("res://assets/placeholder-dirt-with-carrot.png")
+var tx_dirt = preload("res://assets/dirt.png")
+var tx_dirt_carrot1 = preload("res://assets/dirt-carrot1.png")
+var tx_dirt_carrot2 = preload("res://assets/dirt-carrot2.png")
+var tx_dirt_carrot3 = preload("res://assets/dirt-carrot3.png")
+var tx_dirt_carrot4 = preload("res://assets/dirt-carrot4.png")

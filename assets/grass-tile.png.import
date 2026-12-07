@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cuucpiung0hb1"
-path="res://.godot/imported/placeholder-rolled-up-tarp.png-c4b6ec20b554e3a216280eff0e9a159b.ctex"
+uid="uid://csh1wncdpgmfv"
+path="res://.godot/imported/grass-tile.png-cbb36a5d5f9533d7cd679d5bf0615424.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder-rolled-up-tarp.png"
-dest_files=["res://.godot/imported/placeholder-rolled-up-tarp.png-c4b6ec20b554e3a216280eff0e9a159b.ctex"]
+source_file="res://assets/grass-tile.png"
+dest_files=["res://.godot/imported/grass-tile.png-cbb36a5d5f9533d7cd679d5bf0615424.ctex"]
 
 [params]
 
